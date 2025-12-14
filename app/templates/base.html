@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Helpdesk{% endblock %} | Helpdesk App</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- VARS & GLOBAL --- */
+      :root {
+        --primary-color: #4f46e5; /* Indigo */
+        --primary-hover: #4338ca;
+        --secondary-color: #64748b; /* Slate Gray */
+        --bg-body: #f8fafc; /* Abu sangat muda */
+        --surface-color: #ffffff;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--bg-body);
+        color: #334155;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* --- NAVBAR MODERN --- */
+      .navbar {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02),
+          0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        padding: 0.8rem 0;
+      }
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.35rem;
+        color: var(--primary-color) !important;
+        letter-spacing: -0.5px;
+      }
+      .navbar-brand i {
+        margin-right: 6px;
+      }
+      .nav-link {
+        font-weight: 500;
+        color: var(--secondary-color) !important;
+        transition: all 0.2s ease;
+        padding: 0.5rem 1rem !important;
+        border-radius: 8px;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--primary-color) !important;
+        background-color: #eef2ff;
+      }
+      /* Tombol Logout di Navbar */
+      .nav-logout {
+        color: #ef4444 !important; /* Merah soft */
+      }
+      .nav-logout:hover {
+        background-color: #fef2f2;
+        color: #dc2626 !important;
+      }
+
+      /* --- CARDS YANG "POP UP" --- */
+      .card {
+        border: none;
+        border-radius: 16px;
+        background-color: var(--surface-color);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+      }
+      /* Card Header/Footer clean */
+      .card-header,
+      .card-footer {
+        background-color: transparent;
+        border-color: #f1f5f9;
+        padding: 1.25rem;
+      }
+      .card-body {
+        padding: 1.5rem;
+      }
+
+      /* --- BUTTONS --- */
+      .btn {
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+        border: none;
+      }
+      .btn-primary {
+        background-color: var(--primary-color);
+        box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);
+      }
+      .btn-primary:hover {
+        background-color: var(--primary-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 8px -1px rgba(79, 70, 229, 0.4);
+      }
+      .btn-outline-secondary {
+        border: 1px solid #e2e8f0;
+        color: var(--secondary-color);
+        background: white;
+      }
+      .btn-outline-secondary:hover {
+        background: #f8fafc;
+        color: #1e293b;
+        border-color: #cbd5e1;
+      }
+
+      /* --- BADGES (Soft Style) --- */
+      .badge {
+        padding: 0.5em 0.8em;
+        font-weight: 600;
+        border-radius: 8px;
+        letter-spacing: 0.3px;
+      }
+      /* Class Utility untuk Soft Badges */
+      .badge-soft-success {
+        background-color: #dcfce7;
+        color: #166534;
+      }
+      .badge-soft-warning {
+        background-color: #fef3c7;
+        color: #92400e;
+      }
+      .badge-soft-info {
+        background-color: #dbeafe;
+        color: #1e40af;
+      }
+      .badge-soft-danger {
+        background-color: #fee2e2;
+        color: #991b1b;
+      }
+
+      /* --- TABLE --- */
+      .table {
+        margin-bottom: 0;
+      }
+      .table thead th {
+        background-color: #f8fafc;
+        color: var(--secondary-color);
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        border-bottom: 2px solid #e2e8f0;
+        padding: 1rem;
+      }
+      .table td {
+        padding: 1rem;
+        vertical-align: middle;
+        color: #475569;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      /* --- FORM INPUTS --- */
+      .form-control,
+      .form-select {
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        padding: 0.75rem 1rem;
+      }
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('dashboard.dashboard') }}">
+          <i class="bi bi-headset"></i> Helpdesk
+        </a>
+
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            {% if current_user.is_authenticated %}
+            <li class="nav-item ms-lg-2">
+              <a
+                class="nav-link {{ 'active' if request.endpoint == 'dashboard.dashboard' }}"
+                href="{{ url_for('dashboard.dashboard') }}"
+              >
+                Dashboard
+              </a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a
+                class="nav-link {{ 'active' if 'ticket' in request.endpoint and 'admin' not in request.endpoint }}"
+                href="{{ url_for('ticket.list_ticket') }}"
+              >
+                My Tickets
+              </a>
+            </li>
+
+            <li class="nav-item ms-lg-2">
+              <a
+                class="nav-link {{ 'active' if 'faq' in request.endpoint and 'admin' not in request.endpoint }}"
+                href="{{ url_for('faq.index') }}"
+              >
+                <i class="bi bi-life-preserver"></i> FAQ
+              </a>
+            </li>
+
+            {% if current_user.role == 'admin' %}
+            <li class="nav-item ms-lg-2">
+              <a
+                class="nav-link text-primary fw-bold"
+                href="{{ url_for('admin.admin_dashboard') }}"
+              >
+                <i class="bi bi-shield-lock-fill"></i> Admin Panel
+              </a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a
+                class="nav-link text-success fw-bold"
+                href="{{ url_for('faq.manage') }}"
+              >
+                <i class="bi bi-book-half"></i> Kelola FAQ
+              </a>
+            </li>
+            {% endif %}
+
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+              <a
+                class="nav-link nav-logout px-3"
+                href="{{ url_for('auth.logout') }}"
+              >
+                <i class="bi bi-box-arrow-right"></i> Logout
+              </a>
+            </li>
+
+            {% else %} {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-5">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+          {% for category, message in messages %}
+          <div
+            class="alert alert-{{ category }} border-0 shadow-sm d-flex align-items-center"
+            role="alert"
+            style="border-radius: 12px"
+          >
+            {% if category == 'success' %}
+            <i class="bi bi-check-circle-fill text-success fs-4 me-3"></i>
+            {% elif category == 'danger' %}
+            <i class="bi bi-exclamation-circle-fill text-danger fs-4 me-3"></i>
+            {% else %}
+            <i class="bi bi-info-circle-fill text-info fs-4 me-3"></i>
+            {% endif %}
+            <div>{{ message }}</div>
+            <button
+              type="button"
+              class="btn-close ms-auto"
+              data-bs-dismiss="alert"
+            ></button>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %} {% endwith %} {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

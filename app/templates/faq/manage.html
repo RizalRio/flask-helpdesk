@@ -1,0 +1,82 @@
+{% extends "base.html" %} {% block title %}Kelola FAQ{% endblock %} {% block
+content %}
+<div class="row">
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm border-0 sticky-top" style="top: 90px">
+      <div class="card-body">
+        <h5 class="fw-bold mb-3">
+          <i class="bi bi-plus-circle"></i> Tambah FAQ
+        </h5>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Pertanyaan</label>
+            <input
+              type="text"
+              name="question"
+              class="form-control"
+              placeholder="Contoh: Cara Reset Password"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Jawaban</label>
+            <textarea
+              name="answer"
+              class="form-control"
+              rows="5"
+              placeholder="Jelaskan solusinya..."
+              required
+            ></textarea>
+          </div>
+          <button class="btn btn-primary w-100">Simpan FAQ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th class="ps-4">Pertanyaan & Jawaban</th>
+              <th class="text-end pe-4">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for faq in faqs %}
+            <tr>
+              <td class="ps-4 py-3">
+                <div class="fw-bold text-dark mb-1">{{ faq.question }}</div>
+                <small
+                  class="text-muted d-block text-truncate"
+                  style="max-width: 400px"
+                >
+                  {{ faq.answer }}
+                </small>
+              </td>
+              <td class="text-end pe-4">
+                <a
+                  href="{{ url_for('faq.delete', id=faq.id) }}"
+                  class="btn btn-outline-danger btn-sm"
+                  onclick="return confirm('Yakin mau hapus ini?')"
+                >
+                  <i class="bi bi-trash"></i>
+                </a>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="2" class="text-center py-5 text-muted">
+                Belum ada data FAQ.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

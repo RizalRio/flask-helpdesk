@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Admin - Detail Tiket{% endblock %}
+
+{% block content %}
+<div class="row">
+  
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center mb-4">
+      <a href="{{ url_for('admin.admin_ticket_list') }}" class="btn btn-outline-secondary btn-sm me-3">
+        <i class="bi bi-arrow-left"></i> Kembali
+      </a>
+      <h3 class="fw-bold mb-0">Tiket #{{ ticket.id }}</h3>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-white py-3">
+        <h5 class="mb-0 fw-bold">{{ ticket.title }}</h5>
+        <small class="text-muted">Dari: {{ ticket.creator.username }} • {{ ticket.created_at.strftime('%d %b %Y') }}</small>
+      </div>
+      
+      <div class="card-body bg-light">
+        <p class="p-3 bg-white rounded border mb-4">{{ ticket.description }}</p>
+        
+        <hr class="text-muted my-4">
+
+        <div class="chat-container mb-3" style="max-height: 500px; overflow-y: auto;">
+          {% for c in ticket.comments %}
+            <div class="d-flex mb-3 {% if c.user.role == 'admin' %}flex-row-reverse{% endif %}">
+              
+              <div class="flex-shrink-0">
+                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" 
+                     style="width: 35px; height: 35px; background-color: {{ '#4F46E5' if c.user.role == 'admin' else '#64748B' }};">
+                  {{ c.user.username[0] | upper }}
+                </div>
+              </div>
+
+              <div class="mx-2" style="max-width: 85%;">
+                <div class="p-3 shadow-sm" 
+                     style="border-radius: 12px;
+                            background-color: {{ '#E0E7FF' if c.user.role == 'admin' else '#FFFFFF' }};">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <strong class="small {{ 'text-primary' if c.user.role=='admin' else 'text-dark' }}">
+                      {{ c.user.username }}
+                    </strong>
+                    <span class="text-muted ms-3" style="font-size: 0.7em;">{{ c.created_at.strftime('%H:%M') }}</span>
+                  </div>
+                  <p class="mb-0 small text-dark">{{ c.message }}</p>
+                </div>
+              </div>
+
+            </div>
+          {% endfor %}
+        </div>
+
+        <form method="POST" action="{{ url_for('admin.admin_add_comment', ticket_id=ticket.id) }}">
+          <div class="form-floating mb-2">
+            <textarea class="form-control" name="message" placeholder="Respon admin..." style="height: 100px" required></textarea>
+            <label>Tulis respon sebagai admin...</label>
+          </div>
+          <div class="text-end">
+            <button class="btn btn-primary btn-sm">
+              <i class="bi bi-send"></i> Kirim Respon
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3">Update Status</h6>
+        <form method="POST">
+          <select name="status" class="form-select mb-3">
+            <option value="OPEN" {% if ticket.status=='OPEN' %}selected{% endif %}>Open</option>
+            <option value="IN_PROGRESS" {% if ticket.status=='IN_PROGRESS' %}selected{% endif %}>In Progress</option>
+            <option value="CLOSED" {% if ticket.status=='CLOSED' %}selected{% endif %}>Closed</option>
+          </select>
+          <button class="btn btn-warning w-100 btn-sm text-white fw-bold">Update Status</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3">Assign ke Staff Lain</h6>
+        
+        {% if ticket.assignments and ticket.assignments|length > 0 %}
+          {% set current_assignee = ticket.assignments[-1] %}
+          
+          <div class="alert alert-info py-2 small mb-3">
+            <i class="bi bi-person-check-fill"></i> Handled by: 
+            <strong>{{ current_assignee.admin.username }}</strong>
+          </div>
+        {% else %}
+          <div class="alert alert-secondary py-2 small mb-3">
+            <i class="bi bi-exclamation-circle"></i> Belum ada yang handle
+          </div>
+        {% endif %}
+        <form method="POST" action="{{ url_for('admin.assign_admin', ticket_id=ticket.id) }}">
+          <select class="form-select mb-2" name="admin_id">
+            {% for a in admins %}
+              <option value="{{ a.id }}">{{ a.username }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-outline-primary w-100 btn-sm">Assign</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

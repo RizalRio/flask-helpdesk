@@ -1,0 +1,104 @@
+{% extends "base.html" %} {% block title %}Dashboard{% endblock %} {% block
+content %}
+<div
+  class="p-5 mb-5 bg-white rounded-4 shadow-sm border position-relative overflow-hidden"
+>
+  <div class="position-relative" style="z-index: 2">
+    <h1 class="display-6 fw-bold text-primary mb-3">
+      Halo, {{ current_user.username }}! 👋
+    </h1>
+    <p class="col-md-8 fs-5 text-muted mb-4">
+      Selamat datang di Helpdesk Portal. Ada kendala teknis hari ini? Jangan
+      ragu untuk membuat tiket, tim kami siap membantu.
+    </p>
+
+    <div class="d-flex gap-3">
+      <a
+        href="{{ url_for('ticket.create_ticket') }}"
+        class="btn btn-primary btn-lg px-4"
+      >
+        <i class="bi bi-plus-lg me-2"></i> Buat Tiket Baru
+      </a>
+      {% if current_user.role == 'admin' %}
+      <a
+        href="{{ url_for('admin.admin_ticket_list') }}"
+        class="btn btn-outline-secondary btn-lg px-4"
+      >
+        <i class="bi bi-shield-lock me-2"></i> Panel Admin
+      </a>
+      {% else %}
+      <a
+        href="{{ url_for('ticket.list_ticket') }}"
+        class="btn btn-outline-secondary btn-lg px-4"
+      >
+        <i class="bi bi-ticket-perforated me-2"></i> Tiket Saya
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <i
+    class="bi bi-headset position-absolute text-light"
+    style="font-size: 15rem; right: -30px; top: -50px; opacity: 0.5; z-index: 1"
+  ></i>
+</div>
+
+<h5 class="fw-bold mb-3 text-secondary">Menu Cepat</h5>
+<div class="row g-4">
+  <div class="col-md-4">
+    <a
+      href="{{ url_for('ticket.create_ticket') }}"
+      class="text-decoration-none"
+    >
+      <div class="card h-100 border-0 shadow-sm p-3">
+        <div class="card-body d-flex align-items-center">
+          <div class="bg-primary bg-opacity-10 p-3 rounded-3 me-3 text-primary">
+            <i class="bi bi-pencil-square fs-3"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold text-dark mb-1">Buat Tiket</h6>
+            <small class="text-muted">Laporkan kendala baru</small>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-md-4">
+    <a href="{{ url_for('ticket.list_ticket') }}" class="text-decoration-none">
+      <div class="card h-100 border-0 shadow-sm p-3">
+        <div class="card-body d-flex align-items-center">
+          <div class="bg-info bg-opacity-10 p-3 rounded-3 me-3 text-info">
+            <i class="bi bi-list-task fs-3"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold text-dark mb-1">Daftar Tiket</h6>
+            <small class="text-muted">Cek status laporanmu</small>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  {% if current_user.role == 'admin' %}
+  <div class="col-md-4">
+    <a
+      href="{{ url_for('admin.admin_ticket_list') }}"
+      class="text-decoration-none"
+    >
+      <div class="card h-100 border-0 shadow-sm p-3">
+        <div class="card-body d-flex align-items-center">
+          <div class="bg-warning bg-opacity-10 p-3 rounded-3 me-3 text-warning">
+            <i class="bi bi-kanban fs-3"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold text-dark mb-1">Manajemen Tiket</h6>
+            <small class="text-muted">Kelola semua laporan masuk</small>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %} {% block title %}Create Ticket{% endblock %} {% block
+content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="mb-4">Create New Ticket</h4>
+
+        <form method="POST" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input class="form-control" name="title" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea
+              class="form-control"
+              name="description"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Priority</label>
+            <select class="form-select" name="priority">
+              <option value="LOW">Low</option>
+              <option value="MEDIUM" selected>Medium</option>
+              <option value="HIGH">High</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Screenshot Error (Opsional)</label>
+            <input
+              type="file"
+              class="form-control"
+              name="image"
+              accept=".jpg, .jpeg, .png"
+            />
+            <div class="form-text">Maksimal 2MB. Format: JPG, PNG.</div>
+          </div>
+
+          <div class="d-flex justify-content-end">
+            <a
+              href="{{ url_for('ticket.list_ticket') }}"
+              class="btn btn-secondary btn-sm me-2"
+            >
+              Cancel
+            </a>
+            <button class="btn btn-success btn-sm">Submit Ticket</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

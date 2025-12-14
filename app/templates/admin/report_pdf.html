@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        font-family: Helvetica, sans-serif;
+        font-size: 12px;
+      }
+      h2 {
+        text-align: center;
+        color: #333;
+      }
+      .meta {
+        text-align: center;
+        font-size: 10px;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th {
+        background-color: #4f46e5;
+        color: white;
+        padding: 8px;
+        text-align: left;
+      }
+      td {
+        border-bottom: 1px solid #ddd;
+        padding: 8px;
+        color: #333;
+      }
+
+      .badge {
+        padding: 4px 8px;
+        border-radius: 4px;
+        color: white;
+        font-weight: bold;
+        font-size: 10px;
+      }
+      .bg-open {
+        color: #d97706;
+      } /* Orange text for PDF safety */
+      .bg-progress {
+        color: #2563eb;
+      } /* Blue */
+      .bg-closed {
+        color: #166534;
+      } /* Green */
+    </style>
+  </head>
+  <body>
+    <h2>LAPORAN REKAPITULASI TIKET</h2>
+    <div class="meta">
+      Dicetak oleh: Admin System | Tanggal: {% set now = namespace(value=None)
+      %}{{ tickets[0].created_at.strftime('%Y-%m-%d') if tickets else 'Hari Ini'
+      }}
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th width="5%">ID</th>
+          <th width="20%">Tanggal</th>
+          <th width="15%">Pelapor</th>
+          <th width="30%">Judul Masalah</th>
+          <th width="15%">Status</th>
+          <th width="15%">Prioritas</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tickets %}
+        <tr>
+          <td>#{{ t.id }}</td>
+          <td>{{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>{{ t.creator.username }}</td>
+          <td>{{ t.title }}</td>
+          <td>
+            {% if t.status == 'OPEN' %} <span class="bg-open">OPEN</span> {%
+            elif t.status == 'IN_PROGRESS' %}
+            <span class="bg-progress">PROCESS</span> {% else %}
+            <span class="bg-closed">CLOSED</span>
+            {% endif %}
+          </td>
+          <td>{{ t.priority }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="margin-top: 30px; text-align: right">
+      <p>Mengetahui,</p>
+      <br /><br /><br />
+      <p><strong>IT Manager</strong></p>
+    </div>
+  </body>
+</html>
